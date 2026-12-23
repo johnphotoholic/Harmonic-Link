@@ -1,0 +1,12 @@
+mkdir -p build/native
+g++ -std=c++17 -O2 -fPIC -shared -fvisibility=hidden -Wall -Wextra -Iinclude -Ithird_party src/harmonic_link.cpp src/notes.cpp src/screen.cpp src/formats.cpp -o build/native/Harmonic_Link.clap
+g++ -std=c++17 -O2 -Wall -Wextra -Ithird_party -Iinclude tests/test.cpp -ldl -o build/test
+./build/test build/native/Harmonic_Link.clap
+PASS: 2676 unique and 1392 ambiguous dictionary inversion cases
+PASS: cross-process follower
+PASS: overlapping offbeat chords, tied common pitch, release-only updates, note IDs and multiple boundaries
+PASS: 220 end-to-end extended chord and voicing cases
+PASS: ambiguous revoicing retains established root
+PASS: temporary Harmony and Octave display, expiration, page and strip rendering
+PASS: exact frame boundary, major/minor, inversion, smooth voice leading, multi-follower, fallback and dynamic controls
+PASS: descriptor, master passthrough, root changes, latched root, note termination, all notes off, reset, octave, reference and controls
